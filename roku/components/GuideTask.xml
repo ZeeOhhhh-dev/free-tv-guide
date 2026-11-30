@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Downloads guide.json and turns it into the content tree the TimeGrid shows. -->
+<component name="GuideTask" extends="Task">
+  <interface>
+    <field id="favorites" type="array" />
+    <field id="fromCache" type="boolean" value="false" />
+    <field id="hoursAhead" type="integer" value="6" />
+    <field id="content" type="node" />
+    <field id="blockIndex" type="assocarray" />
+    <field id="status" type="string" />
+    <field id="generated" type="integer" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/GuideTask.brs" />
+</component>

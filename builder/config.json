@@ -1,0 +1,312 @@
+{
+  "_readme": "Edit this file to change what shows up in the guide. Blocks appear in this order; 'start' is the first channel number in the block. Channels are matched to a block by the service's own category (groups) or by words in the channel name (nameHas). Within a block, channels whose names match 'priority' come first, in that order.",
+  "windowHoursBack": 1,
+  "windowHoursAhead": 12,
+  "descMaxChars": 200,
+  "_allowHevcReadme": "false = leave out channels that only stream HEVC/H.265 video. HD Rokus (like the Streaming Stick 3600) cannot play those; set true on a 4K Roku.",
+  "allowHevc": false,
+  "blocks": [
+    {
+      "name": "Movies",
+      "start": 100,
+      "groups": [
+        "Movies"
+      ],
+      "nameHas": [
+        "movie",
+        "cinema",
+        "films",
+        "flicks",
+        "cinevault"
+      ],
+      "priority": [
+        "trending now",
+        "recent releases",
+        "staff picks",
+        "spotlight",
+        "franchise favorites",
+        "icons",
+        "pluto tv action",
+        "pluto tv comedy",
+        "80s rewind",
+        "90s throwback",
+        "00s replay",
+        "paramount movie",
+        "moviesphere",
+        "miramax",
+        "universal movies",
+        "movie hub action",
+        "movie hub",
+        "pluto tv thrillers",
+        "pluto tv crime movies",
+        "flicks of fury",
+        "pluto tv cult films",
+        "pluto tv fantastic",
+        "pluto tv horror",
+        "rocky",
+        "star trek"
+      ]
+    },
+    {
+      "name": "Comedy",
+      "start": 200,
+      "groups": [
+        "Comedy"
+      ],
+      "nameHas": [
+        "comedy",
+        "sitcom",
+        "funny",
+        "laugh",
+        "lol"
+      ],
+      "priority": [
+        "comedy central",
+        "snl",
+        "pluto tv comedy",
+        "hit sitcoms",
+        "sitcom legends",
+        "more tv sitcoms",
+        "tv land sitcoms",
+        "cheers",
+        "frasier",
+        "the conners",
+        "according to jim",
+        "family ties",
+        "saved by the bell",
+        "whose line",
+        "tosh",
+        "ridiculousness",
+        "wild 'n out",
+        "conan",
+        "letterman",
+        "national lampoon",
+        "funny af",
+        "sketchy af",
+        "quirky af",
+        "gotham comedy",
+        "comedy dynamics",
+        "dry bar",
+        "laff",
+        "get comedy",
+        "lol! network",
+        "bbc comedy",
+        "mst3k",
+        "mystery science",
+        "rifftrax"
+      ]
+    },
+    {
+      "name": "Action & Sci-Fi",
+      "start": 300,
+      "groups": [
+        "Sci-Fi",
+        "Sci-Fi & Horror",
+        "Action & Drama"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "Drama & Crime",
+      "start": 400,
+      "groups": [
+        "Drama",
+        "True Crime",
+        "Crime"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "Reality & Game Shows",
+      "start": 500,
+      "groups": [
+        "Reality",
+        "Reality TV",
+        "Competition Reality",
+        "Reality Competition",
+        "Daytime + Game Shows",
+        "Game Shows"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "Entertainment",
+      "start": 600,
+      "groups": [
+        "Entertainment",
+        "Lifestyle & Pop Culture",
+        "Season's Greetings",
+        "CREATORS",
+        "Lifestyle"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "Sports",
+      "start": 700,
+      "groups": [
+        "Sports",
+        "Sports & Outdoors",
+        "Motor Sports"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "News",
+      "start": 800,
+      "groups": [
+        "News + Opinion",
+        "News & Opinion",
+        "News"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "History, Science & Nature",
+      "start": 900,
+      "groups": [
+        "History + Science",
+        "Animals + Nature",
+        "Nature, History & Science",
+        "NATURE + SCIENCE",
+        "HISTORY + DOCS",
+        "Nature",
+        "Documentary"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "Home & Food",
+      "start": 1000,
+      "groups": [
+        "Home + Food",
+        "Home & Food",
+        "FOOD + TRAVEL",
+        "HOME"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "Anime & Gaming",
+      "start": 1100,
+      "groups": [
+        "Anime",
+        "Anime & Gaming"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "Music",
+      "start": 1200,
+      "groups": [
+        "Music Videos",
+        "Music"
+      ],
+      "nameHas": []
+    },
+    {
+      "name": "Kids",
+      "start": 1300,
+      "groups": [
+        "Kids",
+        "KIDS + FAMILY"
+      ],
+      "nameHas": []
+    }
+  ],
+  "_genericReadme": "Service categories too vague to place a channel (e.g. LG 'TV & Movies', Vizio 'TV'): these channels are placed by words in their name, else in fallbackBlock.",
+  "genericGroups": [
+    "TV & Movies",
+    "TV"
+  ],
+  "fallbackBlock": "Entertainment",
+  "_excludeReadme": "Channels in these service categories are dropped (old/classic TV, other languages, local news, background ambiance). Add a channel name to 'keepAnyway' to rescue it, or to 'dropNames' to remove it.",
+  "excludeGroups": [
+    "Classic TV",
+    "Westerns",
+    "Western & Classic TV",
+    "En Español",
+    "Latino",
+    "Local News",
+    "Ambiance",
+    "LOCAL CHANNELS",
+    "WESTERNS + CLASSICS",
+    "MOOD + AMBIANCE",
+    "SHOPPING",
+    "INSPIRATION + FAITH",
+    "FEATURED",
+    "Latin",
+    "Spanish Language"
+  ],
+  "keepAnyway": [
+    "Matlock",
+    "Murder, She Wrote",
+    "Diagnosis Murder",
+    "Touched By An Angel",
+    "Dynasty",
+    "The Bob Ross Channel",
+    "Unsolved Mysteries",
+    "Baywatch",
+    "Walker"
+  ],
+  "dropNames": [
+    "70s Cinema",
+    "Classic Movies Channel",
+    "CINEVAULT: Classics",
+    "Pluto TV Westerns",
+    "Classic TV Comedy",
+    "Classic TV: Families",
+    "Classic TV Drama",
+    "Classic TV Crime Drama",
+    "I Love Lucy",
+    "The Andy Griffith Show",
+    "The Addams Family",
+    "Beverly Hillbillies",
+    "Hogan's Heroes",
+    "Perry Mason",
+    "The FBI",
+    "Mission Impossible",
+    "The Love Boat",
+    "Happy Days",
+    "Three's Company",
+    "Test",
+    "Testing",
+    "Test Test Test",
+    "Halloween Hits",
+    "NEW KMOVIES",
+    "Genie K-Movie",
+    "MovieSphere by Lionsgate",
+    "Mystery Science Theater 3000",
+    "Always Funny Videos"
+  ],
+  "_dropNameWordsReadme": "Channels whose name contains any of these words are left out (any service).",
+  "dropNameWords": [
+    "western",
+    "en español",
+    "español",
+    "espanol"
+  ],
+  "_sameChannelsReadme": "Groups of names that are the same channel even though their schedules differ; only one of each group is kept.",
+  "sameChannels": [
+    [
+      "Tribeca",
+      "Tribeca Channel"
+    ],
+    [
+      "Stargate",
+      "Stargate by MGM"
+    ],
+    [
+      "StarTalk",
+      "Startalk TV"
+    ],
+    [
+      "MLB",
+      "MLB Channel"
+    ],
+    [
+      "Qello Concerts",
+      "Qello Concerts by Stingray"
+    ]
+  ]
+}

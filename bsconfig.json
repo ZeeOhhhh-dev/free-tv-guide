@@ -1,0 +1,7 @@
+{
+  "rootDir": "roku",
+  "files": ["manifest", "source/**/*", "components/**/*", "images/**/*", "fonts/**/*"],
+  "diagnosticFilters": [],
+  "createPackage": false,
+  "stagingDir": "roku/out/staging"
+}

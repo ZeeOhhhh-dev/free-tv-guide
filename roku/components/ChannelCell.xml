@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Left column of the guide: channel number, logo, name (or a category header). Forest green theme. -->
+<component name="ChannelCell" extends="Group">
+  <interface>
+    <field id="content" type="node" onChange="onContent" />
+    <field id="width" type="float" onChange="layout" />
+    <field id="height" type="float" onChange="layout" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/ChannelCell.brs" />
+  <children>
+    <Poster id="bg" uri="pkg:/images/chan.9.png" translation="[0,2]" />
+    <Rectangle id="hbg" color="0x0E2416FF" visible="false" translation="[0,2]" />
+    <Rectangle id="hline" color="0x1E6B3CFF" visible="false" />
+    <Label id="num" width="62" vertAlign="center" color="0x5DBB7EFF">
+      <Font role="font" uri="pkg:/fonts/Tektur-Bold.ttf" size="27" />
+    </Label>
+    <Poster id="logo" loadDisplayMode="scaleToFit" loadWidth="112" loadHeight="63" />
+    <Label id="name" vertAlign="center" color="0xEDEDEDFF" wrap="false">
+      <Font role="font" uri="pkg:/fonts/Tektur-Medium.ttf" size="25" />
+    </Label>
+    <Label id="head" vertAlign="center" color="0xFFFFFFFF" visible="false">
+      <Font role="font" uri="pkg:/fonts/Tektur-Bold.ttf" size="28" />
+    </Label>
+  </children>
+</component>

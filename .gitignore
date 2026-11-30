@@ -1,0 +1,11 @@
+builder/cache/
+site/
+*.zip
+roku/out/
+node_modules/
+# local to this PC (contains the Roku address)
+install-settings.json
+install-test.cmd
+# design previews
+font-samples.png
+theme-preview.png
