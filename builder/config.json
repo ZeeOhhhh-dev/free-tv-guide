@@ -3,6 +3,8 @@
   "windowHoursBack": 1,
   "windowHoursAhead": 12,
   "descMaxChars": 200,
+  "_minChannelsReadme": "Safety check: a build with fewer channels than this (or under 80% with a current listing) is not published, so a source outage cannot replace a good guide with a broken one.",
+  "minChannels": 400,
   "_allowHevcReadme": "false = leave out channels that only stream HEVC/H.265 video. HD Rokus (like the Streaming Stick 3600) cannot play those; set true on a 4K Roku.",
   "allowHevc": false,
   "blocks": [

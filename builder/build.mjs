@@ -427,6 +427,25 @@ const guide = {
   ),
 };
 
+// ---------- safety check ----------
+// If a source is down or changed its format, don't replace a good guide with a broken one:
+// exit with an error before writing anything. On GitHub that fails the run (you get an email),
+// the publish step is skipped, and the last good guide stays online.
+{
+  const minChannels = cfg.minChannels ?? 400;
+  const withNow = guide.channels.filter((c) => c.p.some((p) => p[0] <= now && p[1] > now)).length;
+  const share = guide.channels.length ? withNow / guide.channels.length : 0;
+  const problems = [];
+  if (guide.channels.length < minChannels) problems.push(`only ${guide.channels.length} channels (expected at least ${minChannels})`);
+  if (share < 0.8) problems.push(`only ${Math.round(share * 100)}% of channels have a "now playing" listing (expected 80%+)`);
+  for (const b of ["Movies", "Comedy"]) if (!guide.channels.some((c) => c.cat === b)) problems.push(`no ${b} channels`);
+  if (problems.length && !process.argv.includes("--force")) {
+    console.error(`\nSAFETY CHECK FAILED - guide NOT written:\n  - ${problems.join("\n  - ")}\nRun with --force to write it anyway.`);
+    process.exit(1);
+  }
+  console.log(`\nSafety check passed: ${guide.channels.length} channels, ${Math.round(share * 100)}% with a current listing.`);
+}
+
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "guide.json"), JSON.stringify(guide));
 fs.writeFileSync(path.join(OUT, "duplicates.json"), JSON.stringify(dupGroups.sort((a, b) => a.kept.localeCompare(b.kept)), null, 1));
