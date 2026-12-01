@@ -124,6 +124,9 @@ sub addChannel(root as object, ch as object, now as integer, horizon as integer,
             prog.title = p[2]
             prog.playStart = p[0]
             prog.playDuration = p[1] - p[0]
+            ' playStart is a 32-bit float on Roku (up to ~1 min off at today's dates); keep the exact
+            ' start/end as text for everything we display (see progStart/progEnd in MainScene)
+            prog.shortDescriptionLine2 = StrI(p[0]).Trim() + " " + StrI(p[1]).Trim()
             prog.description = p[4]
             prog.shortDescriptionLine1 = p[3]
             prog.releaseDate = p[5]

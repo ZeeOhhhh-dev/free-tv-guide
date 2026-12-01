@@ -147,7 +147,7 @@ sub applyContent(content as object, blockIndex as object)
         if idx >= 0 then row = idx
     end if
     m.grid.jumpToChannel = row
-    m.grid.leftEdgeTargetTime = half
+    setLeftEdge(half)
     m.focusRow = row
     showInfo(row, currentProgramIndex(row))
 
@@ -263,9 +263,11 @@ end sub
 
 function programMeta(p as object) as string
     now = CreateObject("roDateTime").AsSeconds()
-    s = fmtTime(p.playStart) + " – " + fmtTime(p.playStart + p.playDuration)
-    if p.playStart <= now and p.playStart + p.playDuration > now
-        minsLeft = Int((p.playStart + p.playDuration - now) / 60)
+    ps = progStart(p)
+    pe = progEnd(p)
+    s = fmtTime(ps) + " – " + fmtTime(pe)
+    if ps <= now and pe > now
+        minsLeft = (pe - now) \ 60
         s = s + "  ·  " + StrI(minsLeft).Trim() + " min left"
     end if
     if p.categories <> invalid and p.categories.Count() > 0 then s = s + "  ·  Movie"
@@ -337,7 +339,7 @@ sub goGuide()
         showInfo(row, currentProgramIndex(row))
     end if
     now = CreateObject("roDateTime").AsSeconds()
-    m.grid.leftEdgeTargetTime = now - (now mod 1800)
+    setLeftEdge(now - (now mod 1800))
     m.grid.setFocus(true)
 end sub
 
@@ -414,7 +416,7 @@ sub showBanner()
         m.bNowDesc.text = programMeta(p)
         if i + 1 < ch.getChildCount()
             n = ch.getChild(i + 1)
-            m.bNext.text = "Next at " + fmtTime(n.playStart) + ":  " + n.title
+            m.bNext.text = "Next at " + fmtTime(progStart(n)) + ":  " + n.title
         else
             m.bNext.text = ""
         end if
@@ -529,7 +531,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
         return true
     else if key = "replay"
         now = CreateObject("roDateTime").AsSeconds()
-        m.grid.leftEdgeTargetTime = now - (now mod 1800)
+        setLeftEdge(now - (now mod 1800))
         toast("Back to now")
         return true
     else if key = "play"
@@ -612,7 +614,7 @@ function currentProgramIndex(row as integer) as integer
     now = CreateObject("roDateTime").AsSeconds()
     for i = 0 to ch.getChildCount() - 1
         p = ch.getChild(i)
-        if p.playStart <= now and p.playStart + p.playDuration > now then return i
+        if progStart(p) <= now and progEnd(p) > now then return i
     end for
     if ch.getChildCount() > 0 then return 0
     return -1
@@ -633,6 +635,24 @@ function fmtTime(secs as dynamic) as string
     return StrI(h).Trim() + ":" + mm + " " + ampm
 end function
 
+sub setLeftEdge(sec as integer)
+    m.leftEdgeSec = sec
+    m.grid.leftEdgeTargetTime = sec
+end sub
+
+' exact program start/end in seconds, from the text copy GuideTask stores (playStart is a lossy float)
+function progStart(p as object) as integer
+    s = p.shortDescriptionLine2
+    if s <> invalid and s <> "" then return s.Split(" ")[0].ToInt()
+    return Int(p.playStart)
+end function
+
+function progEnd(p as object) as integer
+    s = p.shortDescriptionLine2
+    if s <> invalid and s <> "" then return s.Split(" ")[1].ToInt()
+    return Int(p.playStart + p.playDuration)
+end function
+
 sub updateClock()
     now = CreateObject("roDateTime")
     m.clock.text = fmtTime(now.AsSeconds())
@@ -642,16 +662,19 @@ end sub
 ' Draws the half-hour labels over the grid's time bar and the day/date over the channel column.
 sub updateTimeLabels()
     if m.timeLabels = invalid then return
-    t0 = m.grid.leftEdgeTargetTime
-    if type(t0) = "roDateTime" then t0 = t0.AsSeconds()
+    ' The grid's leftEdgeTargetTime is a 32-bit float (about +/-1 min off at today's dates), so we
+    ' keep the exact left edge ourselves (setLeftEdge) and only use the float to see how many
+    ' half-hour steps the grid scrolled - its error is far smaller than one step.
     now = CreateObject("roDateTime").AsSeconds()
-    if t0 = invalid or t0 = 0 then t0 = now - (now mod 1800)
-    ' Roku keeps these times as 32-bit floats (about +/-64 s of error at today's dates), so a :30
-    ' mark can come back as 7:29:4x. Round to the nearest minute, then up to the next half hour.
-    ' ("\" is integer division; "/" would go through a float and lose the precision again)
-    t0 = Int(t0)
-    t0 = ((t0 + 30) \ 60) * 60
-    first = ((t0 + 1799) \ 1800) * 1800   ' first half-hour at or after the left edge
+    if m.leftEdgeSec = invalid then m.leftEdgeSec = now - (now mod 1800)
+    f = m.grid.leftEdgeTargetTime
+    if type(f) = "roDateTime" then f = f.AsSeconds()
+    if f <> invalid and f <> 0
+        steps = Int((f - m.leftEdgeSec) / 1800 + 0.5)
+        m.leftEdgeSec = m.leftEdgeSec + steps * 1800
+    end if
+    t0 = m.leftEdgeSec
+    first = t0
     dur = m.grid.duration
     if dur = invalid or dur <= 0 then dur = 5400
     for i = 0 to m.timeLabels.Count() - 1
