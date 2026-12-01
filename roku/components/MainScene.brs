@@ -109,14 +109,28 @@ sub onTaskStatus()
         if m.grid.content = invalid
             m.loading.visible = true
             m.loadingText.text = s + Chr(10) + Chr(10) + "Retrying in 30 seconds…"
-            m.retry = CreateObject("roSGNode", "Timer")
-            m.retry.duration = 30
-            m.retry.observeField("fire", "onRefresh")
-            m.retry.control = "start"
+            startRetry(30)
         end if
+    else if Left(s, 6) = "Stale:"
+        ' the only guide we have has no current listings: say so (over any old grid) and keep retrying
+        if m.mode = "guide"
+            m.loading.visible = true
+            m.loadingText.text = Mid(s, 8) + Chr(10) + Chr(10) + "Trying again every minute…"
+        end if
+        startRetry(60)
     else if m.grid.content = invalid
         m.loadingText.text = s
     end if
+end sub
+
+sub startRetry(seconds as integer)
+    if m.retry = invalid
+        m.retry = CreateObject("roSGNode", "Timer")
+        m.retry.observeField("fire", "onRefresh")
+    end if
+    m.retry.duration = seconds
+    m.retry.control = "stop"
+    m.retry.control = "start"
 end sub
 
 sub applyContent(content as object, blockIndex as object)
@@ -632,8 +646,12 @@ sub updateTimeLabels()
     if type(t0) = "roDateTime" then t0 = t0.AsSeconds()
     now = CreateObject("roDateTime").AsSeconds()
     if t0 = invalid or t0 = 0 then t0 = now - (now mod 1800)
+    ' Roku keeps these times as 32-bit floats (about +/-64 s of error at today's dates), so a :30
+    ' mark can come back as 7:29:4x. Round to the nearest minute, then up to the next half hour.
+    ' ("\" is integer division; "/" would go through a float and lose the precision again)
     t0 = Int(t0)
-    first = t0 + ((1800 - (t0 mod 1800)) mod 1800)   ' first half-hour at or after the left edge
+    t0 = ((t0 + 30) \ 60) * 60
+    first = ((t0 + 1799) \ 1800) * 1800   ' first half-hour at or after the left edge
     dur = m.grid.duration
     if dur = invalid or dur <= 0 then dur = 5400
     for i = 0 to m.timeLabels.Count() - 1

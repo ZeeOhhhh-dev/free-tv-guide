@@ -24,7 +24,11 @@ sub load()
     url = CreateObject("roAppInfo").GetValue("guide_url")
     m.top.status = "Downloading guide…"
     data = invalid
-    if not m.top.fromCache then data = fetchGuide(url)
+    fetched = false
+    if not m.top.fromCache
+        data = fetchGuide(url)
+        fetched = (data <> invalid)
+    end if
     if data = invalid
         ' fall back to the last copy we saved
         tmp = ReadAsciiFile("cachefs:/guide.json")
@@ -35,8 +39,23 @@ sub load()
         end if
     end if
 
-    m.top.status = "Building guide…"
     now = CreateObject("roDateTime").AsSeconds()
+    ' A guide whose listings have (nearly) run out would show channels with no "now"/"next" info.
+    ' Say so on screen instead, and let MainScene keep retrying.
+    if data.windowEnd <> invalid and data.windowEnd < now + 3600
+        updated = CreateObject("roDateTime")
+        updated.FromSeconds(data.generated)
+        updated.ToLocalTime()
+        when = updated.AsDateString("short-month-short-weekday") + " " + StrI(updated.GetHours()).Trim() + ":" + Right("0" + StrI(updated.GetMinutes()).Trim(), 2)
+        if fetched
+            m.top.status = "Stale: The guide data is out of date (last updated " + when + "). It normally refreshes every 3 hours, so this usually fixes itself soon."
+        else
+            m.top.status = "Stale: Can't download a new guide from " + url + " and the saved copy is out of date (last updated " + when + "). Check the internet connection."
+        end if
+        return
+    end if
+
+    m.top.status = "Building guide…"
     horizon = now + m.top.hoursAhead * 3600
 
     favSet = {}
